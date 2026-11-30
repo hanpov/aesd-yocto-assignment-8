@@ -1,4 +1,5 @@
-# Builds and installs the aesdsocket server from the aesd-assignments repo,
+# Builds and installs the aesdsocket server from the aesd-assignments repo
+# (with its default USE_AESD_CHAR_DEVICE=1, so it uses /dev/aesdchar),
 # plus an init script that starts it at boot and stops it at shutdown.
 # See https://git.yoctoproject.org/poky/tree/meta/files/common-licenses
 LICENSE = "MIT"
@@ -6,8 +7,8 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 SRC_URI = "git://github.com/hanpov/aesd-assignments.git;protocol=https;branch=master"
 
-PV = "1.0+git${SRCPV}"
-SRCREV = "c3927252dc50f8d6bf235fe7ff7ce1f600962d4f"
+PV = "1.0+git"
+SRCREV = "d9d0026eb8b5fd60a6fc5d699791382ea1168295"
 
 FILES:${PN} += "${bindir}/aesdsocket"
 FILES:${PN} += "${sysconfdir}/init.d/aesdsocket-start-stop"
